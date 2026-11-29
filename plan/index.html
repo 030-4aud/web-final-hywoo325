@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="style.css">
+	<title>기획서</title>
+</head>
+<body>
+	<header>
+		<h1 style="margin: 0; font-size: 1.7rem;">기말 프로젝트 기획서</h1>
+		<p style="margin: 0; color: #444;">대전 탐방 | https://hywoo325.github.io/web-final/plan/</p>
+	</header>
+	<hr>
+
+	<main>
+		<div>
+			<h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+			<ul>
+				<li>이름 : 김현우</li>
+				<li>GitHub 아이디 : hywoo325</li>
+				<li>사이트 이름 : 영화 보고픈 하루</li>
+			</ul>
+		</div>
+		<div>
+			<h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+			<p><strong>한 줄</strong> : 영화는 보고 싶은데 고르기 힘든 이들을 위해</p>
+			<ul>
+				<li>보드 : 상영 중인 영화, 한 줄 요약, 평점, 검색, 정렬, 찜</li>
+				<li>박스오피스 : 보드와 동일하게, 어제의 박스오피스 10편</li>
+				<li>상세 : 영화 설명, 개봉일, 장르, 투표 수</li>
+			</ul>
+		</div>
+		<div class="full">
+			<h2>3. 플러스원 페이지 : 대전 탐방</h2>
+			<p>대전의 관광 명소와 상세 정보를 확인한다</p>
+			<div class="table-wrap">
+				<table style="width: 100%;">
+					<thead>
+						<tr>
+							<th>API</th>
+							<th>제공 기관</th>
+							<th>대표 요청 주소</th>
+							<th>키 이름</th>
+							<th>키 발급 상태</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>관광정보 서비스</td>
+							<td>한국관광공사</td>
+							<td>https://apis.data.go.kr/B551011/KorService2</td>
+							<td>serviceKey</td>
+							<td>승인</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div>
+			<h2>4. 주소창 호출 결과</h2>
+			<code style="overflow-wrap: anywhere;">https://apis.data.go.kr/B551011/KorService2/areaBasedList2?serviceKey=KEY&numOfRows=20&pageNo=1&MobileOS=ETC&MobileApp=TravelProject&_type=json&arrange=A&contentTypeId=12&lDongRegnCd=30</code>
+			<div class="code-block">
+<pre>
+{
+"response": {
+"header": {
+	"resultCode": "0000",
+	"resultMsg": "OK"
+},
+"body": {
+	"items": {
+		"item": [
+			{
+				"addr1": "대전광역시 서구 한밭대로 664 (갈마동)",
+				"addr2": "",
+				"areacode": "",
+				"cat1": "",
+				"cat2": "",
+				"cat3": "",
+				"contentid": "3074319",
+				"contenttypeid": "12",
+				"createdtime": "20231129121347",
+				"firstimage": "https://tong.visitkorea.or.kr/cms/resource/35/3051735_image2_1.JPG",
+				"firstimage2": "https://tong.visitkorea.or.kr/cms/resource/35/3051735_image3_1.JPG",
+				"cpyrhtDivCd": "Type3",
+				"mapx": "127.37217091483589",
+				"mapy": "36.35708716770597",
+				"mlevel": "6",
+				"modifiedtime": "20260330113318",
+				"sigungucode": "",
+				"tel": "",
+				"title": "갈마공원",
+				"zipcode": "35227",
+				"lDongRegnCd": "30",
+				"lDongSignguCd": "170",
+				"lclsSystm1": "VE",
+				"lclsSystm2": "VE03",
+				"lclsSystm3": "VE030400"
+			},
+...
+</pre>
+			</div>
+		</div>
+		<div>
+			<h2>5. 화면 스케치</h2>
+			<br>
+			<section class="images">
+				<section>
+					<img src="./sketch_board.png">
+					<p>보드: 상단 박스오피스, 하단 개인 영화</p>
+				</section>
+				<section>
+					<img src="./sketch_plusone.png">
+					<p>플러스원: 더 넓은 카드 형태</p>
+				</section>
+			</section>
+		</div>
+		<div>
+			<h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+			<ul>
+				<li>누구에게 : 산책하고 감상하는 걸 좋아하는 이들</li>
+				<li>왜 쓸모 : 명소를 관광하고 근처의 영화관에서 영화도 감상하기</li>
+				<li>받고 싶은 페이지 : 영화 OST 찾기, 쿠키 영상 찾기</li>
+			</ul>
+		</div>
+		<div>
+			<h2>7. 13~15주차 일정과 위험, 대안</h2>
+			<ul>
+				<li>13주차: 영화 보드 완성, 플러스원 틀 구성</li>
+				<li>14주차: 플러스원 완성</li>
+				<li>15주차: 발표</li>
+			</ul>
+			<ul>
+				<li>검색 결과 없음 => 빈 결과 안내</li>
+				<li>요청 도배 => 1분에 한 번으로 제한 시뮬레이션</li>
+			</ul>
+		</div>
+	</main>
+	<footer>
+		자리채우기
+	</footer>
+</body>
+</html>

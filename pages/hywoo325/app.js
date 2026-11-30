@@ -37,9 +37,9 @@ async function loadPlusOne() {
 // 기본 페이지 불러오기
 async function loadThing(result, key) {
 	const itemsPerPage = 14;
-	const page = getParam("page");
+	const page = getParam("page") || 1;
 	const url = "https://apis.data.go.kr/B551011/KorService2/areaBasedList2?serviceKey=" + key +
-	"&numOfRows=" + itemsPerPage + "&pageNo=" + (page || 1) + "&MobileOS=ETC&MobileApp=VisitDaejeon&_type=json&arrange=A&contentTypeId=12&lDongRegnCd=30"
+	"&numOfRows=" + itemsPerPage + "&pageNo=" + page + "&MobileOS=ETC&MobileApp=VisitDaejeon&_type=json&arrange=A&contentTypeId=12&lDongRegnCd=30"
 
 	const data = await fetchJSON(url);
 	console.log(data);
@@ -96,7 +96,7 @@ async function loadDetail(result, key, id) {
 	const url = "https://apis.data.go.kr/B551011/KorService2/detailCommon2?serviceKey=" + key +
 	"&MobileOS=ETC&MobileApp=VisitDaejeon&_type=json&contentId=" + id + "&numOfRows=14&pageNo=1"
 	const data = await fetchJSON(url);
-	const pageNum = getParam("page");
+	const pageNum = getParam("page") || 1;
 	console.log(data);
 	if (data.response.body.items === "") {
 		setState(result, "empty", "일치하는 관광 명소를 찾을 수 없어요.");

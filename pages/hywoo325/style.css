@@ -1,6 +1,10 @@
 /* style.css : 이 플러스원 페이지만의 모양(../../common.css 다음에 읽혀 덮어씀).
    공용 파일(common.css)과 다른 폴더의 파일은 고치지 않습니다. */
 
+:root {
+	--btn: #aedbff;
+}
+
 @font-face {
     font-family: 'PretendardVariable';
     src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
@@ -22,10 +26,19 @@ body {
 	background: var(--surface);
 }
 
-.result.thing {
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
+.card-list {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(min(240px, 100%), 1fr));
-	gap: 12px;
+	gap: 16px;
+	animation: fadeIn 0.6s backwards;
+	animation-delay: 0.2s;
 }
 
 .card {
@@ -34,7 +47,7 @@ body {
 	overflow: hidden;
 	border-radius: 10px;
 	background: var(--surface);
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 	aspect-ratio: 16 / 10;
 }
 
@@ -45,6 +58,8 @@ body {
 	overflow: hidden;
 }
 .card .thumbnail {
+	width: 100%;
+	height: 100%;
 	object-fit: cover;
 	transition: ease 0.3s;
 	cursor: pointer;
@@ -61,7 +76,7 @@ body {
 	justify-content: end;
 	width: 100%;
 	bottom: 0;
-	padding: 16px;
+	padding: 12px;
 	background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
 	pointer-events: none;
 }
@@ -71,6 +86,33 @@ body {
 	color: white;
 	margin: 0;
 	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.page-control {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 40px;
+	margin-top: 40px;
+}
+
+.page-control p {
+	margin: 0;
+}
+
+.page-control button {
+	width: 80px;
+	height: 48px;
+	background-color: white;
+	border: 1px solid var(--btn);
+	font-size: 1em;
+	border-radius: 20px;
+	cursor: pointer;
+}
+
+.page-control button:disabled {
+	cursor: not-allowed;
+	border-color: lightgray;
 }
 
 /* 세부 사항 섹션 */
@@ -83,7 +125,8 @@ body {
 
 .detail .back {
 	border-radius: 100px;
-	border: 1px solid lightgray;
+	border: 1px solid var(--btn);
+	background-color: white;
 	padding: 0 24px;
 	height: 40px;
 	cursor: pointer;
@@ -100,15 +143,21 @@ body {
 
 .detail-head .homepage {
 	border-radius: 100px;
-	background-color: #aedbff;
-	border: 1px solid #7ac1ff;
+	background-color: var(--btn);
+	border: none;
 	padding: 0 24px;
 	height: 48px;
+	font-size: 1rem;
 	cursor: pointer;
 }
 
 .detail .thumbnail {
+	width: 100%;
 	border-radius: 12px;
+	margin-top: 24px;
+	animation: fadeIn 0.6s backwards;
+	animation-delay: 0.2s;
+	aspect-ratio: 16 / 10;
 }
 
 .detail hr {
@@ -117,7 +166,8 @@ body {
 }
 
 .detail .bonmun {
-	margin: 24px 12px;
+	margin: 12px 0;
+	font-size: 1.2rem;
 }
 
 .detail h2,
@@ -125,8 +175,12 @@ body {
 	margin: 0;
 }
 
-@media (max-width: 550px) {
-    .result.thing {
+@media (max-width: 600px) {
+    .card-list {
         grid-template-columns: 1fr;
     }
+
+	.card {
+		aspect-ratio: 1;
+	}
 }

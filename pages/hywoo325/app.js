@@ -36,24 +36,33 @@ async function loadPlusOne() {
 
 // 기본 페이지 불러오기
 async function loadThing(result, key) {
+	const itemsPerPage = 14;
+	const page = getParam("page");
 	const url = "https://apis.data.go.kr/B551011/KorService2/areaBasedList2?serviceKey=" + key +
-	"&numOfRows=10&pageNo=1&MobileOS=ETC&MobileApp=VisitDaejeon&_type=json&arrange=A&contentTypeId=12&lDongRegnCd=30"
+	"&numOfRows=" + itemsPerPage + "&pageNo=" + (page || 1) + "&MobileOS=ETC&MobileApp=VisitDaejeon&_type=json&arrange=A&contentTypeId=12&lDongRegnCd=30"
+
 	const data = await fetchJSON(url);
 	console.log(data);
-	if (data.response.body.items.item.length === 0) {
-		setState(result, "empty", "관광 명소가 없습니다.");
+	if (data.response.body.items === "") {
+		setState(result, "empty", "관광 명소를 찾을 수 없어요.");
 		return;
 	}
-	result.classList.add("thing");
-	setState(result, "done", "")
+
+	setState(result, "done", "");
+
+	const totalPages = Math.floor(data.response.body.totalCount / itemsPerPage + 1);
+
+	const section = document.createElement("div");
+	section.className = "card-list";
+	result.appendChild(section);
 
 	for (let item of data.response.body.items.item) {
 		let card = document.createElement("section");
 		card.className = "card";
 		card.innerHTML = `
 		<div class="thumbnail-holder">
-			<a href="./index.html?id=${item.contentid}">
-				<img class="thumbnail" src="${item.firstimage}" alt="${escapeHTML(item.title)} 사진">
+			<a href="./index.html?id=${item.contentid}&page=${page}">
+				<img class="thumbnail" src="${item.firstimage || "./fallback.png"}" alt="${escapeHTML(item.title)} 사진">
 			</a>
 		</div>
 		<div class="info">
@@ -61,19 +70,36 @@ async function loadThing(result, key) {
 			<p>${escapeHTML(item.addr1)}</p>
 		</div>
 		`
-		result.appendChild(card);
+		section.appendChild(card);
 	}
+
+	// 이전 다음 버튼
+	result.innerHTML += `
+	<div class="page-control">
+		<button type="button" class="prev">이전</button>
+		<p>${page} / ${totalPages}</p>
+		<button type="button" class="next">다음</button>
+	</div>
+	`;
+	const prevBtn = result.querySelector(".page-control").querySelector(".prev");
+	prevBtn.addEventListener("click", () => { location.href = `./index.html?page=${Number(page) - 1}` });
+	prevBtn.disabled = page <= 1;
+
+	const nextBtn = result.querySelector(".page-control").querySelector(".next")
+	nextBtn.addEventListener("click", () => { location.href = `./index.html?page=${Number(page) + 1}` });
+	nextBtn.disabled = totalPages <= page;
 }
 
 
 // 상세 페이지 불러오기
 async function loadDetail(result, key, id) {
 	const url = "https://apis.data.go.kr/B551011/KorService2/detailCommon2?serviceKey=" + key +
-	"&MobileOS=ETC&MobileApp=VisitDaejeon&_type=json&contentId=" + id + "&numOfRows=10&pageNo=1"
+	"&MobileOS=ETC&MobileApp=VisitDaejeon&_type=json&contentId=" + id + "&numOfRows=14&pageNo=1"
 	const data = await fetchJSON(url);
+	const pageNum = getParam("page");
 	console.log(data);
-	if (data.response.body.items.item.length === 0) {
-		setState(result, "empty", "해당 관광 명소를 찾을 수 없습니다.");
+	if (data.response.body.items === "") {
+		setState(result, "empty", "일치하는 관광 명소를 찾을 수 없어요.");
 		return;
 	}
 	setState(result, "done", "")
@@ -83,7 +109,8 @@ async function loadDetail(result, key, id) {
 	page.className = "detail";
 	page.innerHTML = `
 	<section class="detail">
-		<img class="thumbnail" src="${item.firstimage}" alt="${escapeHTML(item.title)} 사진">
+		<button type="button" class="back">뒤로</button>
+		<img class="thumbnail" src="${item.firstimage || "./fallback.png"}" alt="${escapeHTML(item.title)} 사진">
 		<div class="detail-head">
 			<div>
 				<h2>${escapeHTML(item.title)}</h2>
@@ -106,8 +133,10 @@ async function loadDetail(result, key, id) {
 			window.open(item.homepage)
 		})
 	}
-	page.querySelector(".back").addEventListener("click", () => {
-		location.href = "./index.html";
+	page.querySelectorAll(".back").forEach(e => {
+		e.addEventListener("click", () => {
+			location.href = "./index.html?page=" + (pageNum || 1);
+		})
 	})
 }
 

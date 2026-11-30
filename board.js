@@ -22,7 +22,22 @@ async function loadNowPlaying() {
 loadNowPlaying();
 
 
-// renderCards : 영화 배열 ⇒ 보드에 간단한 카드를 그림(반환값 없음). #3의 renderCards로 바꿀 자리입니다
+/** loadSearch: keyword: 검색어 => null, search/movie로 다시 불러와 movies 변경 */
+async function loadSearch(keyword) {
+	const board = document.getElementById("board");
+	setState(board, "loading", "검색 결과를 불러오는 중입니다...");
+	try {
+		const data = await fetchJSON(tmdbUrl("search/movie", { query: keyword }));
+		setState(board, "done", "");
+		movies = data.results.map(toMovie);
+		refresh();
+	} catch (err) {
+		setState(board, "error", "검색 결과를 불러오지 못했습니다(" + err.message+ ")");
+	}
+}
+
+
+/** renderCards: list: 영화 => null, 화면에 카드 그림 */
 function renderCards(list) {
 	const board = document.querySelector(".board");
 	board.innerHTML = "";
@@ -103,15 +118,39 @@ function sortBy(list, key, desc) {
 
 document.getElementById("sort").addEventListener("change", refresh);
 
+document.getElementById("q").addEventListener("keydown", (e) => {
+	if (e.key !== "Enter") return;
 
-// TODO 필수 2: 검색창에서 Enter를 치면 tmdbUrl("search/movie", { query: 검색어 })로 다시 불러와 그리기
-// TODO 필수 3: #2의 sortBy와 #3의 getView로 정렬 2가지 이상(검색 결과에도 적용)
-// TODO 필수 5: #3의 찜(보드 클릭 리스너 하나)을 loadLiked, saveLiked와 영화 id로 옮기고 찜 모두 지우기 버튼
+	const keyword = e.target.value.trim();
+	if (keyword === "") {
+		loadNowPlaying();
+	} else {
+		loadSearch(keyword);
+	}
+});
 
-/* 과제 #3 코드를 재사용할 때, 바꿔야 하는 4 곳(STARTER.md 7절과 같음)
-	 1. 데이터: movies 대신 data.results.map(toMovie)로 만든 배열
-	 2. 찜 키: "liked" 대신 loadLiked, saveLiked(키 final-liked, web-hw3의 찜과 섞이지 않게)
-	 3. 찜 기준: 제목 대신 id(data-title ⇒ data-id). 속성값은 문자열이라 Number()로 바꿔 m.id와 비교합니다.
-	 4. 상세: <dialog> 대신 detail.html?id=영화번호로 이동(카드 안의 링크나 location.href).
-			openDetail의 그리기 코드는 detail.js로 가져와 movie/{id} 응답으로 채웁니다.
-	 #3 renderCards의 평점 배지를 그대로 쓰면 평점 0이 "0"으로 보이니 위 카드처럼 "평점 없음"으로 바꿉니다. */
+document.querySelector(".board").addEventListener("click", (e) => {
+	const card = e.target.closest(".card");
+	if (!card) return;
+
+	const id = Number(card.getAttribute("data-id"));
+	if (e.target.closest(".like")) {
+		const i = liked.indexOf(id);
+		if (i === -1) {
+			liked.push(id);
+		} else {
+			liked.splice(i, 1);
+		}
+		saveLiked(liked);
+		refresh();
+
+		return;
+	}
+	location.href = "detail.html?id=" + id;
+})
+
+document.getElementById("clearLiked").addEventListener("click", () => {
+	liked.splice(0, liked.length);
+	saveLiked(liked);
+	refresh();
+})

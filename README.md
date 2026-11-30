@@ -1,37 +1,37 @@
-# 사이트 이름
+# 대전 탐방
 <!-- TODO README: 맨 위 제목(사이트 이름), 아래 목록과 표를 내 사이트에 맞게 채우기 -->
-- 한 줄 소개 : (무엇을, 누구에게)
-- 만든 사람 : 이름(GitHub 아이디)
-- 사이트 주소 : https://내아이디.github.io/web-final/
-- 저장소 주소 : https://github.com/내아이디/web-final
-- Velog 글 : https://velog.io/@내아이디/...
+- 한 줄 소개 : 잠시 쉬어가고 싶은 사람들을 위해
+- 만든 사람 : 김현우(hywoo325)
+- 사이트 주소 : https://hywoo325.github.io/web-final/
+- 저장소 주소 : https://github.com/hywoo325/web-final
+- Velog 글 : https://velog.io/@hywoo325/...
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
 ## 페이지
 | 페이지 | 파일 | 보여 주는 것 |
 |---|---|---|
-| 보드 | index.html, board.js, board.css | |
-| 박스오피스 | boxoffice.html, boxoffice.js, boxoffice.css | |
-| 상세 | detail.html, detail.js, detail.css | |
-| 플러스원 | pages/내아이디/ | |
+| 보드 | index.html, board.js, board.css | 추천 영화 |
+| 박스오피스 | boxoffice.html, boxoffice.js, boxoffice.css | 일별 박스오피스 |
+| 상세 | detail.html, detail.js, detail.css | 영화 상세 정보 |
+| 플러스원 | pages/hywoo325/ | 대전 명소 |
 
 ## 사용 API
 | API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
 |---|---|---|---|---|
 | TMDB | | | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
 | KOBIS | 영화진흥위원회 | | KOBIS_KEY | 박스오피스 |
-| (플러스원 API) | | | | 플러스원 |
+| 관광정보 서비스 | 한국관광공사 | https://apis.data.go.kr/B551011/KorService2 | DATA_GO_KR_KEY | 플러스원 |
 
 ## 기능 확인표
 | 기능 | 상태(완성, 일부, 없음) | 시연 방법 |
 |---|---|---|
-| 1 TMDB 실시간 목록 | | |
-| 2 요청을 바꾸는 검색 | | |
-| 3 정렬 2가지 | | |
-| 4 상세 두 번째 호출(목록에 없던 정보 2개) | | |
-| 5 찜과 찜 모두 지우기 | | |
-| 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭 | | |
-| 플러스원 페이지(키가 필요한 API) | | |
+| 1 TMDB 실시간 목록 | 완성 | 일마다 새로고침 |
+| 2 요청을 바꾸는 검색 | 완성 | 검색어 입력 후 엔터 |
+| 3 정렬 2가지 | 완성 | 정렬 변경 |
+| 4 상세 두 번째 호출(목록에 없던 정보 2개) | 완성 | 영화를 눌러 상세 페이지 확인 |
+| 5 찜과 찜 모두 지우기 | 완성 | 찜 후 다시 누르거나 모두 지우기 클릭 |
+| 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭 | 완성 | 박스오피스 페이지 확인 |
+| 플러스원 페이지(키가 필요한 API) | 없음 | |
 | 도전 과제(했다면 이름) | | |
 
 ## 주고받은 페이지
